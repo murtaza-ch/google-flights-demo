@@ -49,8 +49,8 @@ export const sortFlights = (
   sortOptions: SortOptions
 ): Flight[] => {
   return [...flights].sort((a, b) => {
-    let aValue: any;
-    let bValue: any;
+    let aValue: string | number;
+    let bValue: string | number;
 
     switch (sortOptions.field) {
       case "price":

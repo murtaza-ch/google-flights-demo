@@ -4,7 +4,7 @@ import React from "react";
 import { Flight } from "@/lib/types/flight";
 import { formatTime, formatDate } from "@/lib/utils/date-utils";
 import { formatPrice } from "@/lib/utils/price-utils";
-import { Plane, Clock, MapPin, ChevronRight } from "lucide-react";
+import { Clock, MapPin, ChevronRight } from "lucide-react";
 
 interface FlightCardProps {
   flight: Flight;

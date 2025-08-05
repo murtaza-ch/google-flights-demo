@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useSearchContext } from "@/lib/context/SearchContext";
+import { SortOptions } from "@/lib/types/flight";
 import { ArrowUpDown } from "lucide-react";
 
 const SORT_OPTIONS = [
@@ -32,7 +33,7 @@ export const FlightSorting: React.FC = () => {
 
   const handleSortChange = (value: string) => {
     const [field, direction] = value.split("-") as [string, "asc" | "desc"];
-    setSortOptions({ field: field as any, direction });
+    setSortOptions({ field: field as SortOptions["field"], direction });
   };
 
   const getCurrentSortValue = () => {

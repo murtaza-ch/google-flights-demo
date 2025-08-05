@@ -20,6 +20,28 @@ interface APISearchParams {
   returnDate?: string;
 }
 
+interface FlightItinerary {
+  id: string;
+  price: {
+    raw: number;
+  };
+  legs: Array<{
+    origin: { city: string; displayCode: string };
+    destination: { city: string; displayCode: string };
+    departure: string;
+    arrival: string;
+    durationInMinutes: number;
+    stopCount: number;
+    segments: Array<{
+      marketingCarrier: {
+        name: string;
+        displayCode: string;
+      };
+      flightNumber?: string;
+    }>;
+  }>;
+}
+
 export class FlightAPI {
   private readonly baseURL = "https://sky-scrapper.p.rapidapi.com";
   private readonly headers = {
@@ -116,7 +138,11 @@ export class FlightAPI {
     return response;
   }
 
-  private validateAPIResponse(data: any): void {
+  private validateAPIResponse(data: {
+    status: boolean;
+    message?: string;
+    data?: { itineraries?: unknown[] };
+  }): void {
     if (data.status !== true) {
       throw new Error(
         `API Error: ${data.message || "API returned status: false"}`
@@ -128,7 +154,7 @@ export class FlightAPI {
     }
   }
 
-  private transformFlightData(itineraries: any[]): Flight[] {
+  private transformFlightData(itineraries: FlightItinerary[]): Flight[] {
     return itineraries.map((itinerary) => {
       const leg = itinerary.legs[0];
       const segment = leg.segments[0];

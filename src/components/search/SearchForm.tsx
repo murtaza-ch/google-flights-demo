@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { ArrowRightLeft, Search } from "lucide-react";
 import { useSearchContext } from "@/lib/context/SearchContext";
+import { SearchParams } from "@/lib/types/flight";
 
 const PASSENGER_OPTIONS = Array.from({ length: 9 }, (_, i) => i + 1);
 const CLASS_OPTIONS = ["Economy", "Business", "First"] as const;
@@ -23,7 +24,9 @@ export const SearchForm: React.FC = () => {
 
   const handleInputChange = useCallback(
     (field: string, value: string | number) => {
-      const updates: any = { [field]: value };
+      const updates: Partial<SearchParams> = {
+        [field]: value,
+      } as Partial<SearchParams>;
 
       if (
         field === "tripType" &&
