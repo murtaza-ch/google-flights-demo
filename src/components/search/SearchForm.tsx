@@ -123,21 +123,42 @@ export const SearchForm: React.FC = () => {
   );
 
   const renderDateInputs = () => (
-    <div className="relative">
-      <Label
-        htmlFor="departureDate"
-        className="text-sm text-gray-600 mb-1 block"
-      >
-        Departure
-      </Label>
-      <Input
-        id="departureDate"
-        type="date"
-        value={searchParams.departureDate}
-        onChange={(e) => handleInputChange("departureDate", e.target.value)}
-        className="h-14 border-gray-300 rounded-lg focus:border-blue-500 focus:ring-blue-500 w-full"
-      />
-    </div>
+    <>
+      <div className="relative">
+        <Label
+          htmlFor="departureDate"
+          className="text-sm text-gray-600 mb-1 block"
+        >
+          Departure
+        </Label>
+        <Input
+          id="departureDate"
+          type="date"
+          value={searchParams.departureDate}
+          onChange={(e) => handleInputChange("departureDate", e.target.value)}
+          className="h-14 border-gray-300 rounded-lg focus:border-blue-500 focus:ring-blue-500 w-full"
+        />
+      </div>
+
+      {searchParams.tripType === "round-trip" && (
+        <div className="relative">
+          <Label
+            htmlFor="returnDate"
+            className="text-sm text-gray-600 mb-1 block"
+          >
+            Return
+          </Label>
+          <Input
+            id="returnDate"
+            type="date"
+            value={searchParams.returnDate || ""}
+            onChange={(e) => handleInputChange("returnDate", e.target.value)}
+            className="h-14 border-gray-300 rounded-lg focus:border-blue-500 focus:ring-blue-500 w-full"
+            min={searchParams.departureDate}
+          />
+        </div>
+      )}
+    </>
   );
 
   const renderSearchButton = () => (
@@ -203,7 +224,13 @@ export const SearchForm: React.FC = () => {
     <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-lg max-w-6xl mx-auto">
       {renderTripTypeSelector()}
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
+      <div
+        className={`grid grid-cols-1 gap-4 mb-6 ${
+          searchParams.tripType === "round-trip"
+            ? "lg:grid-cols-5"
+            : "lg:grid-cols-4"
+        }`}
+      >
         {renderLocationInputs()}
         {renderDateInputs()}
         <div className="lg:col-span-1 flex items-end">
