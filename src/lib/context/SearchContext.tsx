@@ -15,7 +15,6 @@ import {
   SearchContextType,
 } from "../types/flight";
 import { flightAPI } from "../api/flight-api";
-import { addToSearchHistory } from "../utils/search-history";
 
 const DEFAULT_SEARCH_PARAMS: SearchParams = {
   origin: "London",
@@ -122,7 +121,6 @@ export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
 
       if (response.flights.length > 0) {
         setFilterOptionsState(getDefaultFilterOptions(response.flights));
-        addToSearchHistory(params);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to search flights");

@@ -1,154 +1,97 @@
 # 🛫 Google Flight Clone
 
-A responsive, full-featured flight search application built with Next.js 14, TypeScript, Tailwind CSS v4, and shadcn/ui. This project demonstrates senior-level software engineering practices with clean architecture, type safety, and production-ready code quality.
+A modern, responsive flight search application built with Next.js 15, TypeScript, and Tailwind CSS. This project replicates the core functionality of Google Flights with advanced filtering, sorting, and a clean, intuitive user interface.
 
 ## 🎯 **Project Overview**
 
-### **Live Demo**
-
-[Deployed URL will be added here]
-
 ### **Tech Stack**
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript (with strict type checking)
 - **Styling**: Tailwind CSS v4
-- **UI Components**: shadcn/ui
+- **UI Components**: shadcn/ui + Radix UI primitives
+- **Icons**: Lucide React
 - **API**: RapidAPI Sky Scrapper
-- **State Management**: React Hooks + Context
-- **Deployment**: Vercel
+- **State Management**: React Context API
+- **Development**: Turbopack for faster development
 
 ## ✨ **Features**
 
 ### **🔍 Flight Search**
 
-- **Multi-city search** (one-way, round-trip, multi-city)
-- **Smart location autocomplete** with airport/city suggestions
-- **Flexible date selection** with calendar interface
-- **Passenger and class selection** (Economy, Business, First)
-- **Real-time search** with debounced API calls
+- **Trip Types**: One-way and round-trip flights
+- **Location Search**: City/airport search with dynamic Sky ID mapping
+- **Date Selection**: Intuitive date pickers with validation
+- **Passenger & Class**: Configurable passenger count and travel class
+- **Auto-populated Return**: Smart return date suggestion for round trips
 
-### **📊 Flight Results & Comparison**
+### **📊 Flight Results & Management**
 
-- **Comprehensive flight cards** with detailed information
-- **Price comparison** across multiple airlines
-- **Advanced sorting** by price, duration, departure time
-- **Smart filtering** by stops, airlines, price range
-- **Flight details** including layovers, aircraft type, emissions
+- **Real-time Search**: Live flight data from RapidAPI
+- **Comprehensive Flight Cards**: Detailed flight information display
+- **Loading States**: Professional loading indicators during searches
+- **Error Handling**: Graceful error states with user-friendly messages
 
-### **🎛️ Advanced Filters**
+### **🎛️ Advanced Filtering & Sorting**
 
-- **Stops filter**: Direct, 1-stop, 2+ stops
-- **Airline filter**: Select specific airlines
-- **Price range**: Min/max price slider
-- **Time filter**: Morning, afternoon, evening, night
-- **Duration filter**: Short, medium, long flights
-- **Emissions filter**: CO2 impact tracking
+- **Price Range Filter**: Dual-range slider for min/max price selection
+- **Stops Filter**: Filter by direct flights, 1-stop, or 2+ stops
+- **Airline Filter**: Multi-select airline filtering
+- **Duration Filter**: Flight duration range selection
+- **Sorting Options**: Sort by price, duration, departure time, or airline
+- **Dynamic Filters**: Filter ranges auto-adjust based on search results
 
-### **📱 Responsive Design**
+### **🎨 User Interface**
 
-- **Mobile-first approach** with touch-friendly interface
-- **Progressive enhancement** for desktop features
-- **Adaptive layouts** for all screen sizes
-- **Touch gestures** for mobile users
+- **Google Flights Design**: Authentic Google Flights visual design
+- **Responsive Layout**: Mobile-first design with desktop optimization
+- **Blue Theme**: Consistent blue color scheme throughout
+- **Smooth Interactions**: Polished animations and transitions
+- **Accessibility**: ARIA labels and keyboard navigation support
 
-### **🎨 User Experience**
-
-- **Dark/Light theme** toggle
-- **Loading states** and skeleton screens
-- **Error handling** with user-friendly messages
-- **Accessibility** compliant (WCAG 2.1 AA)
-- **Keyboard navigation** support
-
-### **⚡ Performance Features**
-
-- **Optimized API calls** with caching
-- **Lazy loading** for flight results
-- **Debounced search** to reduce API requests
-- **Memoized components** for better performance
-- **Image optimization** and compression
-
-## 🚀 **Quick Start**
-
-### **1. Clone and Install**
-
-```bash
-git clone <repository-url>
-cd google-flight
-npm install
-```
-
-### **2. Environment Setup**
-
-Create a `.env.local` file in the root directory:
-
-```bash
-# RapidAPI Sky Scrapper API Key
-# Get your free API key from: https://rapidapi.com/apiheya/api/sky-scrapper
-NEXT_PUBLIC_RAPIDAPI_KEY=your_rapidapi_key_here
-
-# AviationStack API Key (Free - 1000 requests/month)
-# Get your free API key from: https://aviationstack.com/signup/free
-NEXT_PUBLIC_AVIATIONSTACK_KEY=your_aviationstack_key_here
-```
-
-**Note**: The app requires a valid RapidAPI key to function. Get your free API key from the link above.
-
-### **3. Run Development Server**
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view the application.
-
-## 🏗️ **Architecture**
-
-### **Project Structure**
+## 📁 **Project Structure**
 
 ```
-src/
-├── app/                    # Next.js App Router
-│   ├── page.tsx           # Home/Search page
-│   ├── flights/page.tsx   # Flight results
-│   ├── booking/page.tsx   # Booking flow
-│   └── api/               # API routes
-├── components/             # React components
-│   ├── ui/                # shadcn/ui components
-│   ├── search/            # Search-related components
-│   ├── flights/           # Flight display components
-│   └── layout/            # Layout components
-├── lib/                   # Utilities and helpers
-│   ├── api/               # API client and types
-│   ├── utils/             # Helper functions
-│   └── hooks/             # Custom React hooks
-└── types/                 # TypeScript type definitions
-```
-
-### **Data Flow**
-
-```
-User Input → SearchForm → useFlightSearch Hook → API Client → Flight Results → FlightList → FlightCard
-```
-
-### **Component Hierarchy**
-
-```
-App
-├── Header
-├── SearchForm
-│   ├── TripTypeSelector
-│   ├── LocationInput (Origin)
-│   ├── LocationInput (Destination)
-│   ├── DatePicker (Departure)
-│   ├── DatePicker (Return)
-│   └── PassengerSelector
-├── FlightResults
-│   ├── FlightFilters
-│   ├── FlightList
-│   │   └── FlightCard[]
-│   └── Pagination
-└── Footer
+google-flight/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── page.tsx           # Main application page
+│   │   ├── globals.css        # Global styles
+│   │   └── layout.tsx         # Root layout
+│   ├── components/            # React components
+│   │   ├── ui/               # shadcn/ui components
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── checkbox.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   ├── select.tsx
+│   │   │   ├── slider.tsx
+│   │   │   └── badge.tsx
+│   │   ├── search/           # Search functionality
+│   │   │   └── SearchForm.tsx
+│   │   ├── flights/          # Flight display components
+│   │   │   ├── FlightList.tsx
+│   │   │   └── FlightCard.tsx
+│   │   ├── filters/          # Filtering components
+│   │   │   └── FlightFilters.tsx
+│   │   └── sorting/          # Sorting components
+│   │       └── FlightSorting.tsx
+│   └── lib/                  # Utilities and business logic
+│       ├── types/           # TypeScript type definitions
+│       │   └── flight.ts
+│       ├── context/         # React Context providers
+│       │   └── SearchContext.tsx
+│       ├── api/            # API integration
+│       │   └── flight-api.ts
+│       ├── utils/          # Utility functions
+│       │   └── flight-utils.ts
+│       └── utils.ts        # General utilities
+├── public/                 # Static assets
+├── components.json        # shadcn/ui configuration
+├── tailwind.config.js     # Tailwind CSS configuration
+├── tsconfig.json         # TypeScript configuration
+└── package.json          # Dependencies and scripts
 ```
 
 ## 🚀 **Getting Started**
@@ -157,205 +100,188 @@ App
 
 - Node.js 18+
 - npm or yarn
-- RapidAPI account with Sky Scrapper API access
+- RapidAPI account for Sky Scrapper API
 
 ### **Installation**
 
-```bash
-# Clone the repository
-git clone [repository-url]
-cd google-flight
+1. **Clone the repository**
 
-# Install dependencies
-npm install
+   ```bash
+   git clone https://github.com/your-username/google-flight.git
+   cd google-flight
+   ```
 
-# Set up environment variables
-cp .env.example .env.local
-# Add your RapidAPI key to .env.local
+2. **Install dependencies**
 
-# Start development server
-npm run dev
-```
+   ```bash
+   npm install
+   ```
 
-### **Environment Variables**
+3. **Environment Setup**
+   Create a `.env.local` file in the root directory:
 
-```env
-NEXT_PUBLIC_RAPIDAPI_KEY=your_rapidapi_key
-NEXT_PUBLIC_RAPIDAPI_HOST=sky-scrapper.p.rapidapi.com
-```
+   ```env
+   NEXT_PUBLIC_RAPIDAPI_KEY=your_rapidapi_key_here
+   ```
 
-## 🧪 **Testing**
+4. **Run the development server**
 
-### **Running Tests**
+   ```bash
+   npm run dev
+   ```
 
-```bash
-# Unit tests
-npm run test
+5. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-# E2E tests
-npm run test:e2e
+### **Available Scripts**
 
-# Coverage report
-npm run test:coverage
-```
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-### **Test Coverage**
+## 🔧 **API Integration**
 
-- **Unit Tests**: Utility functions, custom hooks, API client
-- **Integration Tests**: Search flow, filter functionality
-- **E2E Tests**: Complete booking flow, responsive behavior
+### **RapidAPI Sky Scrapper**
 
-## 📊 **Performance Metrics**
+The application uses RapidAPI's Sky Scrapper API for flight data:
 
-### **Core Web Vitals**
+- **Endpoint**: `/api/v2/flights/searchFlights`
+- **City Mapping**: Dynamic mapping of city names to Sky IDs and Entity IDs
+- **Fallback**: AviationStack API for additional airport data
+- **Response Processing**: Flight data transformation and normalization
 
-- **LCP**: < 2.5s
-- **FID**: < 100ms
-- **CLS**: < 0.1
+### **API Workflow**
 
-### **Performance Optimizations**
-
-- **Code splitting** by routes
-- **Component lazy loading**
-- **API response caching**
-- **Image optimization**
-- **Bundle size optimization**
-
-## 🔧 **Development Practices**
-
-### **Code Quality**
-
-- **TypeScript** for type safety
-- **ESLint** for code linting
-- **Prettier** for code formatting
-- **Husky** for pre-commit hooks
-
-### **Git Workflow**
-
-- **Feature branches** for new features
-- **Pull request reviews** for code quality
-- **Conventional commits** for clear history
-- **Semantic versioning** for releases
-
-### **Error Handling**
-
-- **Global error boundaries** for React errors
-- **API error handling** with retry mechanisms
-- **User-friendly error messages**
-- **Graceful degradation** for API failures
+1. User enters search criteria
+2. City names are mapped to Sky IDs and Entity IDs
+3. API request is made with proper parameters
+4. Flight data is transformed into application format
+5. Results are displayed with filtering and sorting options
 
 ## 🎨 **Design System**
 
 ### **Color Palette**
 
-```css
---primary: #2563eb (Blue)
---secondary: #64748b (Gray)
---success: #10b981 (Green)
---warning: #f59e0b (Orange)
---error: #ef4444 (Red)
---background: #0f172a (Dark)
---foreground: #f8fafc (Light)
-```
+- **Primary Blue**: `bg-blue-600`, `hover:bg-blue-700`
+- **Text**: `text-gray-900`, `text-gray-600`
+- **Borders**: `border-gray-300`, `border-gray-200`
+- **Backgrounds**: `bg-white`, `bg-gray-50`
 
 ### **Typography**
 
-- **Font Family**: Inter (Google Fonts)
-- **Font Weights**: 400, 500, 600, 700
-- **Line Heights**: 1.5, 1.6, 1.75
+- **Headings**: Font weights 600-700
+- **Body**: Font weight 400-500
+- **Small Text**: `text-sm` with gray colors
 
-### **Spacing System**
+### **Components**
 
-- **Base Unit**: 4px
-- **Scale**: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96
+- **Cards**: Rounded corners with subtle shadows
+- **Buttons**: Blue primary with hover states
+- **Inputs**: Focus states with blue borders
+- **Filters**: Collapsible panels with clear labels
 
-## 📱 **Responsive Design**
+## 🏗️ **Architecture Decisions**
 
-### **Breakpoints**
+### **State Management**
 
-```css
-Mobile: 320px - 768px
-Tablet: 768px - 1024px
-Desktop: 1024px+
-```
+- **React Context**: Global state for search parameters and results
+- **Local State**: Component-specific UI state
 
-### **Mobile-First Features**
+### **Type Safety**
 
-- **Touch-friendly** interface elements
-- **Swipe gestures** for navigation
-- **Optimized layouts** for small screens
-- **Progressive enhancement** for larger screens
+- **Strict TypeScript**: No `any` types allowed
+- **Interface Definitions**: Comprehensive type coverage
+- **API Response Types**: Structured response handling
 
-## 🔒 **Security**
+### **Performance**
 
-### **API Security**
+- **React.memo**: Component memoization where appropriate
+- **useCallback**: Callback memoization for expensive operations
+- **useMemo**: Value memoization for computed values
+- **Turbopack**: Fast development builds
 
-- **Environment variables** for sensitive data
-- **Rate limiting** on API calls
-- **Input validation** and sanitization
-- **CORS** configuration
+### **Code Quality**
 
-### **Data Protection**
+- **ESLint**: Strict linting rules
+- **Prettier**: Consistent code formatting
+- **Component Structure**: Clear separation of concerns
+- **Error Boundaries**: Graceful error handling
 
-- **No sensitive data** in client-side code
-- **Secure API endpoints** with proper authentication
-- **Input sanitization** to prevent XSS
+## 🔍 **Key Components**
 
-## 🚀 **Deployment**
+### **SearchContext**
 
-### **Vercel Deployment**
+Central state management for:
 
-```bash
-# Build for production
-npm run build
+- Search parameters (origin, destination, dates, etc.)
+- Flight results and loading states
+- Filter and sort options
+- Search history management
 
-# Deploy to Vercel
-vercel --prod
-```
+### **FlightAPI**
 
-### **Environment Setup**
+API integration layer handling:
 
-- **Production API keys** in Vercel environment
-- **Domain configuration** and SSL
-- **Performance monitoring** with Vercel Analytics
+- City to Sky ID mapping
+- Flight search requests
+- Response transformation
+- Error handling
 
-## 📈 **Analytics & Monitoring**
+### **FlightFilters**
 
-### **Performance Monitoring**
+Advanced filtering system:
 
-- **Vercel Analytics** for performance metrics
-- **Error tracking** with error boundaries
-- **User behavior** analytics
-- **API performance** monitoring
+- Price range slider
+- Multi-select airline filter
+- Stops filter (0, 1, 2+ stops)
+- Duration range filter
+
+### **FlightSorting**
+
+Sorting functionality:
+
+- Price (ascending/descending)
+- Duration (shortest/longest)
+- Departure time (earliest/latest)
+- Airline (alphabetical)
+
+## 🐛 **Known Issues & Limitations**
+
+- **API Rate Limits**: RapidAPI has rate limiting on free tier
+- **Airport Coverage**: Limited to cities with Sky ID mappings
+- **Real-time Pricing**: Prices may not reflect real-time availability
+- **Booking Integration**: No actual booking functionality (display only)
+
+## 🚀 **Future Enhancements**
+
+- [ ] Multi-city trip support
+- [ ] Price alert notifications
+- [ ] Flight booking integration
+- [ ] User authentication
+- [ ] Saved searches and favorites
+- [ ] Interactive seat selection
+- [ ] Mobile app development
 
 ## 🤝 **Contributing**
 
-### **Development Guidelines**
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-1. **Fork** the repository
-2. **Create** a feature branch
-3. **Follow** the coding standards
-4. **Write** tests for new features
-5. **Submit** a pull request
-
-### **Code Standards**
-
-- **TypeScript** for all new code
-- **ESLint** rules compliance
-- **Prettier** formatting
-- **Conventional commits**
-
-## 📄 **License**
+## 📝 **License**
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 **Acknowledgments**
 
-- **shadcn/ui** for beautiful components
-- **Tailwind CSS** for utility-first styling
-- **RapidAPI** for flight data
-- **Next.js** team for the amazing framework
+- **Google Flights** - Design inspiration
+- **shadcn/ui** - Component library
+- **RapidAPI** - Flight data provider
+- **Vercel** - Deployment platform
 
 ---
 
-**Built with ❤️ for the interview assessment**
+Built with ❤️ using Next.js, TypeScript, and Tailwind CSS
